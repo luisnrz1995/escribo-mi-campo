@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escribo mi Campo - App Educativa</title>
+    <!-- Tailwind CSS para diseño responsivo y moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka (amigable para niños) e Inter (legibilidad) -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome para iconografía intuitiva -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tone.js para retroalimentación auditiva amigable sin archivos externos -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="p-0 sm:p-4">
+
+    <!-- Contenedor Principal (Simulador de App Móvil) -->
+    <div class="mobile-shell" id="app-container">
+        
+        <!-- Barra Superior de Estado y Navegación Rápida -->
+        <header class="bg-emerald-600 text-white px-5 pt-4 pb-3 flex items-center justify-between shadow-md z-10 shrink-0">
+            <div class="flex items-center gap-2">
+                <span class="bg-amber-300 text-emerald-900 w-8 h-8 rounded-full flex items-center justify-center font-bold shadow-sm">
+                    <i class="fa-solid fa-seedling"></i>
+                </span>
+                <div>
+                    <h1 class="text-lg font-bold leading-tight tracking-wide">Escribo mi Campo</h1>
+                    <p class="text-[11px] text-emerald-100">3.º Primaria • Aguaestrada</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <!-- Botón Guía Docente / Info Académica -->
+                <button onclick="toggleTeacherModal(true)" title="Ficha Pedagógica y Evaluación" class="bg-emerald-700 hover:bg-emerald-800 text-amber-200 px-2.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1 transition">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                    <span>Docente</span>
+                </button>
+                <!-- Indicador Modo Offline (Pertinencia Rural) -->
+                <span title="Recurso disponible sin conexión" class="bg-emerald-500/40 text-emerald-50 px-2 py-1 rounded-lg text-xs flex items-center gap-1">
+                    <i class="fa-solid fa-circle-check text-amber-300 text-[10px]"></i> Offline
+                </span>
+            </div>
+        </header>
+
+        <!-- Barra de Progreso de la Ruta Didáctica -->
+        <div id="progress-container" class="bg-emerald-50 px-4 py-2 border-b border-emerald-100 hidden shrink-0">
+            <div class="flex justify-between text-[11px] font-semibold text-emerald-800 mb-1">
+                <span id="step-label">Paso 1 de 5</span>
+                <span id="step-session">Sesión 1: Exploración</span>
+            </div>
+            <div class="w-full bg-emerald-200 rounded-full h-2">
+                <div id="progress-bar" class="bg-amber-400 h-2 rounded-full transition-all duration-300" style="width: 20%"></div>
+            </div>
+        </div>
+
+        <!-- Área Dinámica de Pantallas -->
+        <main id="screen-content" class="flex-1 overflow-y-auto app-scroll p-5 bg-gradient-to-b from-amber-50/40 to-emerald-50/30">
+            <!-- El contenido se inyecta dinámicamente vía JavaScript -->
+        </main>
+
+        <!-- Barra de Navegación Inferior (Bottom Tab Bar) -->
+        <nav class="bg-white border-t border-slate-200 px-2 py-2 flex justify-around items-center shrink-0 shadow-inner">
+            <button onclick="navigateTo(1)" id="nav-1" class="nav-btn flex flex-col items-center p-1.5 rounded-xl text-emerald-700 font-semibold text-xs transition w-16">
+                <i class="fa-solid fa-house text-base mb-0.5"></i>
+                <span>Inicio</span>
+            </button>
+            <button onclick="navigateTo(2)" id="nav-2" class="nav-btn flex flex-col items-center p-1.5 rounded-xl text-slate-400 hover:text-emerald-600 text-xs transition w-16">
+                <i class="fa-solid fa-compass text-base mb-0.5"></i>
+                <span>Exploro</span>
+            </button>
+            <button onclick="navigateTo(3)" id="nav-3" class="nav-btn flex flex-col items-center p-1.5 rounded-xl text-slate-400 hover:text-emerald-600 text-xs transition w-16">
+                <i class="fa-solid fa-puzzle-piece text-base mb-0.5"></i>
+                <span>Aprendo</span>
+            </button>
+            <button onclick="navigateTo(4)" id="nav-4" class="nav-btn flex flex-col items-center p-1.5 rounded-xl text-slate-400 hover:text-emerald-600 text-xs transition w-16">
+                <i class="fa-solid fa-pen-nib text-base mb-0.5"></i>
+                <span>Escribo</span>
+            </button>
+            <button onclick="navigateTo(5)" id="nav-5" class="nav-btn flex flex-col items-center p-1.5 rounded-xl text-slate-400 hover:text-emerald-600 text-xs transition w-16">
+                <i class="fa-solid fa-list-check text-base mb-0.5"></i>
+                <span>Reviso</span>
+            </button>
+            <button onclick="navigateTo(6)" id="nav-6" class="nav-btn flex flex-col items-center p-1.5 rounded-xl text-slate-400 hover:text-emerald-600 text-xs transition w-16">
+                <i class="fa-solid fa-book-bookmark text-base mb-0.5"></i>
+                <span>Portafolio</span>
+            </button>
+        </nav>
+
+        <!-- Sistema de Notificaciones / Retroalimentación Amigable -->
+        <div id="toast-box" class="hidden absolute top-16 left-4 right-4 bg-slate-800 text-white px-4 py-3 rounded-2xl shadow-xl z-50 flex items-center gap-3 fade-in">
+            <span id="toast-icon" class="text-amber-300 text-xl"><i class="fa-solid fa-star"></i></span>
+            <p id="toast-message" class="text-sm font-medium leading-snug"></p>
+        </div>
+
+        <!-- Modal Pedagógico, Rúbrica Docente, Uso Ético de IA y Referencias APA 7 -->
+        <div id="teacher-modal" class="hidden absolute inset-0 bg-slate-900/70 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-3xl w-full max-h-[88%] flex flex-col overflow-hidden shadow-2xl fade-in">
+                <div class="bg-emerald-700 text-white px-5 py-4 flex justify-between items-center">
+                    <div>
+                        <h3 class="font-bold text-base">Guía Pedagógica y Evaluación</h3>
+                        <p class="text-xs text-emerald-200">I.E.D. Electo Cáliz Martínez • El Banco, Magdalena</p>
+                    </div>
+                    <button onclick="toggleTeacherModal(false)" class="bg-emerald-800 hover:bg-emerald-900 w-8 h-8 rounded-full flex items-center justify-center text-white">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                
+                <div class="p-5 overflow-y-auto app-scroll space-y-5 text-xs text-slate-700 leading-relaxed">
+                    <!-- Alineación Curricular -->
+                    <section class="bg-emerald-50 p-3.5 rounded-2xl border border-emerald-200">
+                        <h4 class="font-bold text-emerald-900 text-sm mb-1"><i class="fa-solid fa-bullseye mr-1 text-emerald-600"></i> Resultado de Aprendizaje</h4>
+                        <p>Al finalizar las tres sesiones de trabajo, el estudiante escribirá y revisará un relato de <strong>seis a ocho oraciones</strong> sobre una experiencia de su entorno rural, organizando las ideas en inicio, desarrollo y cierre, y utilizando la separación adecuada de palabras, mayúscula inicial y punto final en la mayoría de las oraciones.</p>
+                    </section>
+
+                    <!-- Lista de Cotejo Formativa -->
+                    <section>
+                        <h4 class="font-bold text-slate-800 text-sm mb-2"><i class="fa-solid fa-clipboard-check mr-1 text-amber-500"></i> Instrumento de Evaluación Formativa</h4>
+                        <div class="space-y-2">
+                            <div class="border border-slate-200 rounded-xl p-2.5">
+                                <div class="flex justify-between items-center font-bold text-emerald-800 mb-1">
+                                    <span>1. Relación con el tema</span>
+                                    <select onchange="updateRubric('tema', this.value)" class="bg-amber-50 border border-amber-300 rounded-lg px-2 py-0.5 text-[11px] font-semibold text-slate-700">
+                                        <option value="Pendiente">Evaluar...</option>
+                                        <option value="Lo logra">Lo logra</option>
+                                        <option value="En proceso">En proceso</option>
+                                        <option value="Requiere apoyo">Requiere apoyo</option>
+                                    </select>
+                                </div>
+                                <p class="text-slate-600">Relata una experiencia de su entorno o comunidad.</p>
+                            </div>
+
+                            <div class="border border-slate-200 rounded-xl p-2.5">
+                                <div class="flex justify-between items-center font-bold text-emerald-800 mb-1">
+                                    <span>2. Organización</span>
+                                    <select onchange="updateRubric('organizacion', this.value)" class="bg-amber-50 border border-amber-300 rounded-lg px-2 py-0.5 text-[11px] font-semibold text-slate-700">
+                                        <option value="Pendiente">Evaluar...</option>
+                                        <option value="Lo logra">Lo logra</option>
+                                        <option value="En proceso">En proceso</option>
+                                        <option value="Requiere apoyo">Requiere apoyo</option>
+                                    </select>
+                                </div>
+                                <p class="text-slate-600">Presenta inicio, desarrollo y cierre.</p>
+                            </div>
+
+                            <div class="border border-slate-200 rounded-xl p-2.5">
+                                <div class="flex justify-between items-center font-bold text-emerald-800 mb-1">
+                                    <span>3. Claridad</span>
+                                    <select onchange="updateRubric('claridad', this.value)" class="bg-amber-50 border border-amber-300 rounded-lg px-2 py-0.5 text-[11px] font-semibold text-slate-700">
+                                        <option value="Pendiente">Evaluar...</option>
+                                        <option value="Lo logra">Lo logra</option>
+                                        <option value="En proceso">En proceso</option>
+                                        <option value="Requiere apoyo">Requiere apoyo</option>
+                                    </select>
+                                </div>
+                                <p class="text-slate-600">Expresa ideas que permiten comprender lo sucedido.</p>
+                            </div>
+
+                            <div class="border border-slate-200 rounded-xl p-2.5">
+                                <div class="flex justify-between items-center font-bold text-emerald-800 mb-1">
+                                    <span>4. Convenciones básicas</span>
+                                    <select onchange="updateRubric('convenciones', this.value)" class="bg-amber-50 border border-amber-300 rounded-lg px-2 py-0.5 text-[11px] font-semibold text-slate-700">
+                                        <option value="Pendiente">Evaluar...</option>
+                                        <option value="Lo logra">Lo logra</option>
+                                        <option value="En proceso">En proceso</option>
+                                        <option value="Requiere apoyo">Requiere apoyo</option>
+                                    </select>
+                                </div>
+                                <p class="text-slate-600">Separa palabras y utiliza mayúscula inicial y punto final.</p>
+                            </div>
+
+                            <div class="border border-slate-200 rounded-xl p-2.5">
+                                <div class="flex justify-between items-center font-bold text-emerald-800 mb-1">
+                                    <span>5. Revisión</span>
+                                    <select onchange="updateRubric('revision', this.value)" class="bg-amber-50 border border-amber-300 rounded-lg px-2 py-0.5 text-[11px] font-semibold text-slate-700">
+                                        <option value="Pendiente">Evaluar...</option>
+                                        <option value="Lo logra">Lo logra</option>
+                                        <option value="En proceso">En proceso</option>
+                                        <option value="Requiere apoyo">Requiere apoyo</option>
+                                    </select>
+                                </div>
+                                <p class="text-slate-600">Realiza cambios que mejoran la claridad o la escritura del borrador.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Uso Ético de la IAG -->
+                    <section class="bg-amber-50 p-3.5 rounded-2xl border border-amber-200">
+                        <h4 class="font-bold text-amber-900 text-sm mb-1"><i class="fa-solid fa-scale-balanced mr-1 text-amber-600"></i> Declaración de Uso Ético de la IAG</h4>
+                        <p class="mb-2">En la elaboración de este diseño instruccional y su prototipo interactivo se emplearon herramientas de inteligencia artificial generativa (Perplexity, ChatGPT y Gemini) como apoyo para estructurar el código de interfaz, organizar secuencias didácticas y revisar redacción. Las decisiones pedagógicas, la pertinencia rural para Aguaestrada y la evaluación formativa mantienen la autoría académica del equipo docente.</p>
+                        <h5 class="font-bold text-amber-900 mt-2 mb-1">Referencias (Normas APA 7.ª ed.)</h5>
+                        <ul class="space-y-1.5 pl-4 -indent-4 text-[11px] text-slate-700">
+                            <li>Conrado Melendez, Y., Cuesta Moreno, E., Narváez Madera, L., & Torres Torres, I. (2026). <em>Propuesta de Diseño Instruccional, Escribo mi Campo</em>. Especialización en Didáctica y TIC, Universidad de Cartagena.</li>
+                            <li>Google. (2026). <em>Gemini</em> (versión Flash) [Modelo de lenguaje grande]. https://gemini.google.com/</li>
+                            <li>OpenAI. (2026). <em>ChatGPT</em> [Modelo de lenguaje grande]. https://chatgpt.com/</li>
+                            <li>Perplexity AI. (2026). <em>Perplexity</em> [Motor de búsqueda con inteligencia artificial]. https://www.perplexity.ai/</li>
+                        </ul>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lógica de la aplicación -->
+    <script src="app.js"></script>
+</body>
+</html>

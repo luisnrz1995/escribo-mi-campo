@@ -1,0 +1,74 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #e0f2fe 0%, #dcfce7 50%, #fef9c3 100%);
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+h1, h2, h3, .font-kids {
+    font-family: 'Fredoka', sans-serif;
+}
+
+/* Marco de dispositivo móvil */
+.mobile-shell {
+    width: 100%;
+    max-width: 430px;
+    height: 850px;
+    max-height: 92vh;
+    background-color: #ffffff;
+    border-radius: 36px;
+    box-shadow: 0 25px 50px -12px rgba(20, 83, 45, 0.25), 0 0 0 10px #1e293b;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+
+@media (max-width: 480px) {
+    .mobile-shell {
+        max-width: 100%;
+        height: 100vh;
+        max-height: 100vh;
+        border-radius: 0;
+        box-shadow: none;
+    }
+}
+
+/* Personalización de barra de desplazamiento interna */
+.app-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+.app-scroll::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+.app-scroll::-webkit-scrollbar-thumb {
+    background: #86efac;
+    border-radius: 10px;
+}
+
+/* Animaciones suaves */
+.fade-in {
+    animation: fadeIn 0.35s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.btn-bounce:active {
+    transform: scale(0.96);
+}
